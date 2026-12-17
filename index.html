@@ -81,15 +81,33 @@
       font-weight: bold;
     }
     .btn-outline {
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 8px;
-      border: 1px solid #555555;
-      background: #242424;
-      color: #f5f5f5;
-      font-size: 0.85rem;
+      border: 1px solid #666666;
+      background: #262626;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: bold;
       cursor: pointer;
     }
-    .btn-outline:hover { background: #2e2e2e; }
+    .btn-outline:hover { background: #333333; }
+
+    .pin-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .pin-box input[type="password"] {
+      flex: 1;
+      min-width: 160px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #3b3b3b;
+      background: #252525;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
 
     .admin-controls {
       display: grid;
@@ -102,7 +120,7 @@
       .admin-controls { grid-template-columns: 1fr; }
     }
     .btn-small {
-      padding: 9px 12px;
+      padding: 9px 14px;
       border: none;
       border-radius: 8px;
       background: #ffd54f;
@@ -225,6 +243,11 @@
           </button>
         </div>
 
+        <div class="pin-box" id="pinBox" style="display: none;">
+          <input type="password" id="pinInput" placeholder="Masukkan PIN Admin (contoh: 1234)" onkeydown="if(event.key==='Enter'){cekPinAdmin();}" />
+          <button type="button" class="btn-small" onclick="cekPinAdmin()">Buka Kunci</button>
+        </div>
+
         <div class="admin-controls" id="adminControls" style="display: none;">
           <select id="pilihBarberStatus">
             <option value="Iwan">Iwan</option>
@@ -233,6 +256,7 @@
           <input type="number" id="jumlahAntriInput" min="0" max="50" placeholder="Jumlah antri (0 = Kosong)" />
           <button type="button" class="btn-small" onclick="updateStatusAntrean()">Simpan Status</button>
         </div>
+
         <p class="admin-msg" id="adminMsg" style="display: none;"></p>
       </div>
     </section>
@@ -249,4 +273,199 @@
         <li><span>7. Pangkas + Cat Rambut</span><span class="price">Rp 45.000</span></li>
         <li><span>8. Pangkas + Cuci Muka</span><span class="price">Rp 50.000</span></li>
         <li><span>9. Cat + Pengering</span><span class="price">Rp - (Tanya WA)</span></li>
-        <li><span>10
+        <li><span>10. Anak-Anak</span><span class="price">Rp 15.000</span></li>
+        <li><span>11. Remaja</span><span class="price">Rp 15.000</span></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>Form Booking WhatsApp</h3>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label class="main-label">Pilih Tukang Pangkas *</label>
+          <div class="barber-options">
+            <label class="barber-choice">
+              <input type="radio" name="tukangPangkas" value="Iwan" checked required />
+              <span>Iwan</span>
+            </label>
+            <label class="barber-choice">
+              <input type="radio" name="tukangPangkas" value="Iyan" required />
+              <span>Iyan</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="main-label" for="nama">Nama Kamu *</label>
+          <input type="text" id="nama" placeholder="Contoh: Budi" required />
+        </div>
+
+        <div class="form-group">
+          <label class="main-label" for="layanan">Pilih Layanan / Tarif *</label>
+          <select id="layanan" required>
+            <option value="Dewasa (Rp 20.000)">Dewasa - Rp 20.000</option>
+            <option value="Dewasa + Pons (Rp 25.000)">Dewasa + Pons - Rp 25.000</option>
+            <option value="Botak Licin (Rp 25.000)">Botak Licin - Rp 25.000</option>
+            <option value="Botak Licin + Pons (Rp 30.000)">Botak Licin + Pons - Rp 30.000</option>
+            <option value="Cukur (Rp 15.000)">Cukur - Rp 15.000</option>
+            <option value="Cukur + Cat Rambut (Rp 30.000)">Cukur + Cat Rambut - Rp 30.000</option>
+            <option value="Pangkas + Cat Rambut (Rp 45.000)">Pangkas + Cat Rambut - Rp 45.000</option>
+            <option value="Pangkas + Cuci Muka (Rp 50.000)">Pangkas + Cuci Muka - Rp 50.000</option>
+            <option value="Cat + Pengering">Cat + Pengering</option>
+            <option value="Anak-Anak (Rp 15.000)">Anak-Anak - Rp 15.000</option>
+            <option value="Remaja (Rp 15.000)">Remaja - Rp 15.000</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="main-label" for="modelRambut">Model Rambut / Catatan</label>
+          <input type="text" id="modelRambut" placeholder="Contoh: Taper Fade, Two Block, Cepak" />
+        </div>
+
+        <div class="form-group">
+          <label class="main-label" for="tanggal">Tanggal</label>
+          <input type="date" id="tanggal" />
+        </div>
+
+        <div class="form-group">
+          <label class="main-label" for="jam">Jam Kedatangan</label>
+          <input type="time" id="jam" min="08:00" max="22:00" />
+        </div>
+
+        <button type="submit" class="btn-wa">Kirim Booking ke WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Pangkas Rambut Iyan Zalukhu • WA: 082160596226
+  </footer>
+
+  <script>
+    const PIN_ADMIN = "1234";
+    const STORAGE_KEY = "statusAntreanPangkasIyan";
+    let isAdminUnlocked = false;
+
+    let statusAntrean = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      Iwan: 0,
+      Iyan: 0
+    };
+
+    function renderStatusAntrean() {
+      ["Iwan", "Iyan"].forEach((namaBarber) => {
+        const jumlah = Number(statusAntrean[namaBarber] || 0);
+        const keyLower = namaBarber.toLowerCase();
+        const badge = document.getElementById(`badge-${keyLower}`);
+        const detail = document.getElementById(`detail-${keyLower}`);
+
+        if (jumlah <= 0) {
+          badge.textContent = "Kosong";
+          badge.className = "badge badge-kosong";
+          detail.textContent = "0 orang antri • Slot kosong / siap dipanggil";
+        } else {
+          badge.textContent = `Antri (${jumlah})`;
+          badge.className = "badge badge-antri";
+          detail.textContent = `${jumlah} orang sedang antri / booking`;
+        }
+      });
+    }
+
+    function showAdminMessage(teks) {
+      const msgEl = document.getElementById("adminMsg");
+      msgEl.textContent = teks;
+      msgEl.style.display = "block";
+    }
+
+    function toggleModeAdmin() {
+      const pinBox = document.getElementById("pinBox");
+      const pinInput = document.getElementById("pinInput");
+      const controls = document.getElementById("adminControls");
+      const btn = document.getElementById("btnToggleAdmin");
+      const lockStatus = document.getElementById("adminLockStatus");
+
+      if (!isAdminUnlocked) {
+        const sedangTampil = pinBox.style.display === "flex";
+        pinBox.style.display = sedangTampil ? "none" : "flex";
+        if (!sedangTampil) {
+          pinInput.value = "";
+          pinInput.focus();
+          showAdminMessage("Masukkan PIN Admin lalu klik Buka Kunci.");
+        }
+      } else {
+        isAdminUnlocked = false;
+        pinBox.style.display = "none";
+        controls.style.display = "none";
+        btn.textContent = "Masuk Mode Admin";
+        lockStatus.textContent = "Mode Pengunjung (Status terkunci)";
+        showAdminMessage("Mode admin dikunci kembali.");
+      }
+    }
+
+    function cekPinAdmin() {
+      const inputPin = document.getElementById("pinInput").value.trim();
+      const pinBox = document.getElementById("pinBox");
+      const controls = document.getElementById("adminControls");
+      const btn = document.getElementById("btnToggleAdmin");
+      const lockStatus = document.getElementById("adminLockStatus");
+
+      if (inputPin === PIN_ADMIN) {
+        isAdminUnlocked = true;
+        pinBox.style.display = "none";
+        controls.style.display = "grid";
+        btn.textContent = "Kunci Kembali";
+        lockStatus.textContent = "Mode Admin Aktif (Hanya kamu yang bisa ubah)";
+        showAdminMessage("PIN benar. Silakan pilih tukang pangkas dan jumlah antrean.");
+      } else {
+        showAdminMessage("PIN salah. Coba periksa kembali PIN Admin.");
+      }
+    }
+
+    function updateStatusAntrean() {
+      if (!isAdminUnlocked) {
+        showAdminMessage("Akses ditolak: buka kunci PIN Admin terlebih dahulu.");
+        return;
+      }
+
+      const barber = document.getElementById("pilihBarberStatus").value;
+      const jumlahRaw = parseInt(document.getElementById("jumlahAntriInput").value, 10);
+      const jumlah = isNaN(jumlahRaw) || jumlahRaw < 0 ? 0 : jumlahRaw;
+
+      statusAntrean[barber] = jumlah;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(statusAntrean));
+      renderStatusAntrean();
+      document.getElementById("jumlahAntriInput").value = "";
+      showAdminMessage(`Status ${barber} berhasil diperbarui (${jumlah <= 0 ? "Kosong" : jumlah + " antri"}).`);
+    }
+
+    renderStatusAntrean();
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const waNumber = "6282160596226";
+      const tukang = document.querySelector('input[name="tukangPangkas"]:checked').value;
+      const nama = document.getElementById("nama").value.trim();
+      const layanan = document.getElementById("layanan").value;
+      const modelRambut = document.getElementById("modelRambut").value.trim() || "-";
+      const tanggal = document.getElementById("tanggal").value || "-";
+      const jam = document.getElementById("jam").value || "-";
+
+      const jmlAntri = Number(statusAntrean[tukang] || 0);
+      const infoAntrean = jmlAntri <= 0 ? "Kosong (0 antri)" : `Antri (${jmlAntri} orang)`;
+
+      const pesan =
+        `Halo Pangkas Rambut Iyan Zalukhu, saya mau booking:\n` +
+        `• Tukang Pangkas: ${tukang}\n` +
+        `• Info Antrean Saat Ini: ${infoAntrean}\n` +
+        `• Nama: ${nama}\n` +
+        `• Layanan: ${layanan}\n` +
+        `• Model/Catatan: ${modelRambut}\n` +
+        `• Tanggal: ${tanggal}\n` +
+        `• Jam: ${jam}`;
+
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
