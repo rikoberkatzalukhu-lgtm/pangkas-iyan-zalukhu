@@ -134,5 +134,570 @@
     .pin-box {
       display: flex;
       gap: 8px;
-      margin
-const API_URL = https://rikoberkatzalukhu-lgtm.github.io/pangkas-iyan-zalukhu/
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .pin-box input[type="password"] {
+      flex: 1;
+      min-width: 160px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #3b3b3b;
+      background: #222222;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .admin-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .admin-controls { grid-template-columns: 1fr; }
+    }
+    .btn-small {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #ffd54f;
+      color: #141414;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .btn-small:hover { background: #ffca28; }
+    .admin-msg { margin-top: 8px; font-size: 0.85rem; color: #ffd54f; }
+
+    /* Menu / Daftar Tarif Keren */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(145deg, #212121, #1a1a1a);
+      border: 1px solid #2f2f2f;
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .menu-item:hover {
+      transform: translateY(-2px);
+      border-color: #ffd54f;
+      box-shadow: 0 6px 16px rgba(255, 213, 79, 0.12);
+    }
+    .menu-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .menu-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: #ffffff;
+    }
+    .menu-tag {
+      font-size: 0.76rem;
+      color: #9e9e9e;
+    }
+    .menu-price {
+      background: rgba(255, 213, 79, 0.12);
+      color: #ffd54f;
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      font-weight: bold;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Form Booking */
+    .form-group { margin-bottom: 16px; }
+    .form-group label.main-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #eeeeee;
+    }
+    .barber-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .barber-choice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #222222;
+      border: 1px solid #383838;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .barber-choice:hover { border-color: #ffd54f; }
+    .barber-choice input[type="radio"] {
+      accent-color: #ffd54f;
+      width: 18px;
+      height: 18px;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], input[type="time"], select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #383838;
+      background: #222222;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #ffd54f;
+    }
+
+    button.btn-wa {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #25d366, #1fb857);
+      color: #09170e;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+    }
+    button.btn-wa:hover { filter: brightness(1.06); }
+
+    footer {
+      text-align: center;
+      padding: 22px 20px;
+      color: #9e9e9e;
+      font-size: 0.88rem;
+      border-top: 1px solid #202020;
+      margin-top: 10px;
+    }
+    footer a {
+      color: #ffd54f;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pangkas Rambut Iyan Zalukhu</h1>
+    <p>Jl. Sisingamangaraja • Buka Setiap Hari 08:00 - 22:00</p>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Booking Jadwal Pangkas Lebih Mudah</h2>
+      <p>Cek status kosong atau antrean tukang pangkas (Iwan &amp; Iyan), pilih layanan favoritmu, lalu kirim booking langsung ke WhatsApp.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Status Booking &amp; Antrean Hari Ini</h3>
+        <span id="syncPill" class="sync-pill">Memuat status...</span>
+      </div>
+
+      <div class="queue-grid">
+        <div class="queue-box">
+          <div class="queue-top">
+            <strong>Iwan</strong>
+            <span id="badge-iwan" class="badge badge-kosong">Kosong</span>
+          </div>
+          <p id="detail-iwan" style="font-size: 0.9rem; color: #dddddd;">0 orang antri • Slot kosong / siap dipanggil</p>
+        </div>
+
+        <div class="queue-box">
+          <div class="queue-top">
+            <strong>Iyan</strong>
+            <span id="badge-iyan" class="badge badge-kosong">Kosong</span>
+          </div>
+          <p id="detail-iyan" style="font-size: 0.9rem; color: #dddddd;">0 orang antri • Slot kosong / siap dipanggil</p>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-top-bar">
+          <span class="admin-label" id="adminLockStatus">Mode Pengunjung (Status terkunci)</span>
+          <button type="button" class="btn-outline" id="btnToggleAdmin" onclick="toggleModeAdmin()">
+            Masuk Mode Admin
+          </button>
+        </div>
+
+        <div class="pin-box" id="pinBox" style="display: none;">
+          <input type="password" id="pinInput" placeholder="Masukkan PIN Admin (default: 1234)" onkeydown="if(event.key==='Enter'){cekPinAdmin();}" />
+          <button type="button" class="btn-small" onclick="cekPinAdmin()">Buka Kunci</button>
+        </div>
+
+        <div class="admin-controls" id="adminControls" style="display: none;">
+          <select id="pilihBarberStatus">
+            <option value="Iwan">Iwan</option>
+            <option value="Iyan">Iyan</option>
+          </select>
+          <input type="number" id="jumlahAntriInput" min="0" max="50" placeholder="Jumlah antri (0 = Kosong)" />
+          <button type="button" class="btn-small" onclick="updateStatusAntrean()">Simpan Status</button>
+        </div>
+
+        <p class="admin-msg" id="adminMsg" style="display: none;"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Menu &amp; Daftar Tarif Pangkas</h3>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">✂️ Dewasa</span>
+            <span class="menu-tag">Potong rambut rapi reguler</span>
+          </div>
+          <span class="menu-price">Rp 20.000</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">✨ Dewasa + Pons</span>
+            <span class="menu-tag">Pangkas + rapikan bagian pons</span>
+          </div>
+          <span class="menu-price">Rp 25.000</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">🪒 Botak Licin</span>
+            <span class="menu-tag">Cukur habis bersih &amp; rata</span>
+          </div>
+          <span class="menu-price">Rp 25.000</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">🪒 Botak Licin + Pons</span>
+            <span class="menu-tag">Botak licin + finishing rapi</span>
+          </div>
+          <span class="menu-price">Rp 30.000</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">🧔 Cukur</span>
+            <span class="menu-tag">Rapikan kumis &amp; janggut</span>
+          </div>
+          <span class="menu-price">Rp 15.000</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">🎨 Cukur + Cat Rambut</span>
+            <span class="menu-tag">Cukur rapi + pewarnaan</span>
+          </div>
+          <span class="menu-price">Rp 30.000</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">🎨 Pangkas + Cat Rambut</span>
+            <span class="menu-tag">Paket pangkas + cat rambut</span>
+          </div>
+          <span class="menu-price">Rp 45.000</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">💆 Pangkas + Cuci Muka</span>
+            <span class="menu-tag">Segar maksimal setelah pangkas</span>
+          </div>
+          <span class="menu-price">Rp 50.000</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">💨 Cat + Pengering</span>
+            <span class="menu-tag">Pewarnaan + pengeringan</span>
+          </div>
+          <span class="menu-price">Tanya WA</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">👦 Anak-Anak</span>
+            <span class="menu-tag">Potong rambut khusus anak</span>
+          </div>
+          <span class="menu-price">Rp 15.000</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-info">
+            <span class="menu-name">🧑 Remaja</span>
+            <span class="menu-tag">Model kekinian &amp; rapi</span>
+          </div>
+          <span class="menu-price">Rp 15.000</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Form Booking WhatsApp</h3>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-group">
+          <label class="main-label">Pilih Tukang Pangkas *</label>
+          <div class="barber-options">
+            <label class="barber-choice">
+              <input type="radio" name="tukangPangkas" value="Iwan" checked required />
+              <span>Iwan</span>
+            </label>
+            <label class="barber-choice">
+              <input type="radio" name="tukangPangkas" value="Iyan" required />
+              <span>Iyan</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="main-label" for="nama">Nama Kamu *</label>
+          <input type="text" id="nama" placeholder="Contoh: Budi" required />
+        </div>
+
+        <div class="form-group">
+          <label class="main-label" for="layanan">Pilih Layanan / Tarif *</label>
+          <select id="layanan" required>
+            <option value="Dewasa (Rp 20.000)">Dewasa - Rp 20.000</option>
+            <option value="Dewasa + Pons (Rp 25.000)">Dewasa + Pons - Rp 25.000</option>
+            <option value="Botak Licin (Rp 25.000)">Botak Licin - Rp 25.000</option>
+            <option value="Botak Licin + Pons (Rp 30.000)">Botak Licin + Pons - Rp 30.000</option>
+            <option value="Cukur (Rp 15.000)">Cukur - Rp 15.000</option>
+            <option value="Cukur + Cat Rambut (Rp 30.000)">Cukur + Cat Rambut - Rp 30.000</option>
+            <option value="Pangkas + Cat Rambut (Rp 45.000)">Pangkas + Cat Rambut - Rp 45.000</option>
+            <option value="Pangkas + Cuci Muka (Rp 50.000)">Pangkas + Cuci Muka - Rp 50.000</option>
+            <option value="Cat + Pengering">Cat + Pengering</option>
+            <option value="Anak-Anak (Rp 15.000)">Anak-Anak - Rp 15.000</option>
+            <option value="Remaja (Rp 15.000)">Remaja - Rp 15.000</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="main-label" for="modelRambut">Model Rambut / Catatan</label>
+          <input type="text" id="modelRambut" placeholder="Contoh: Taper Fade, Two Block, Cepak" />
+        </div>
+
+        <div class="form-group">
+          <label class="main-label" for="tanggal">Tanggal</label>
+          <input type="date" id="tanggal" />
+        </div>
+
+        <div class="form-group">
+          <label class="main-label" for="jam">Jam Kedatangan</label>
+          <input type="time" id="jam" min="08:00" max="22:00" />
+        </div>
+
+        <button type="submit" class="btn-wa">Kirim Booking ke WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Pangkas Rambut Iyan Zalukhu • WA: <a href="https://wa.me/6285135870371" target="_blank">085135870371</a>
+  </footer>
+
+  <script>
+    // Tempelkan URL Web App Google Apps Script (/exec) di dalam tanda kutip ini
+    const API_URL = "";
+
+    const PIN_ADMIN = "1234";
+    const STORAGE_KEY = "statusAntreanPangkasIyan";
+    let isAdminUnlocked = false;
+
+    let statusAntrean = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      Iwan: 0,
+      Iyan: 0
+    };
+
+    function setSyncPill(teks, online = false) {
+      const pill = document.getElementById("syncPill");
+      pill.textContent = teks;
+      pill.className = online ? "sync-pill online" : "sync-pill";
+    }
+
+    function renderStatusAntrean() {
+      ["Iwan", "Iyan"].forEach((namaBarber) => {
+        const jumlah = Number(statusAntrean[namaBarber] || 0);
+        const keyLower = namaBarber.toLowerCase();
+        const badge = document.getElementById(`badge-${keyLower}`);
+        const detail = document.getElementById(`detail-${keyLower}`);
+
+        if (jumlah <= 0) {
+          badge.textContent = "Kosong";
+          badge.className = "badge badge-kosong";
+          detail.textContent = "0 orang antri • Slot kosong / siap dipanggil";
+        } else {
+          badge.textContent = `Antri (${jumlah})`;
+          badge.className = "badge badge-antri";
+          detail.textContent = `${jumlah} orang sedang antri / booking`;
+        }
+      });
+    }
+
+    async function muatStatusDariServer() {
+      if (!API_URL) {
+        setSyncPill("Mode Lokal (belum isi API_URL)");
+        renderStatusAntrean();
+        return;
+      }
+
+      try {
+        const res = await fetch(API_URL, { cache: "no-store" });
+        const data = await res.json();
+        statusAntrean = {
+          Iwan: Number(data.Iwan || 0),
+          Iyan: Number(data.Iyan || 0)
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(statusAntrean));
+        renderStatusAntrean();
+        setSyncPill("Live • Sinkron semua perangkat", true);
+      } catch (err) {
+        setSyncPill("Gagal sinkron (pakai data lokal)");
+        renderStatusAntrean();
+      }
+    }
+
+    function showAdminMessage(teks) {
+      const msgEl = document.getElementById("adminMsg");
+      msgEl.textContent = teks;
+      msgEl.style.display = "block";
+    }
+
+    function toggleModeAdmin() {
+      const pinBox = document.getElementById("pinBox");
+      const pinInput = document.getElementById("pinInput");
+      const controls = document.getElementById("adminControls");
+      const btn = document.getElementById("btnToggleAdmin");
+      const lockStatus = document.getElementById("adminLockStatus");
+
+      if (!isAdminUnlocked) {
+        const sedangTampil = pinBox.style.display === "flex";
+        pinBox.style.display = sedangTampil ? "none" : "flex";
+        if (!sedangTampil) {
+          pinInput.value = "";
+          pinInput.focus();
+          showAdminMessage("Masukkan PIN Admin lalu klik Buka Kunci.");
+        }
+      } else {
+        isAdminUnlocked = false;
+        pinBox.style.display = "none";
+        controls.style.display = "none";
+        btn.textContent = "Masuk Mode Admin";
+        lockStatus.textContent = "Mode Pengunjung (Status terkunci)";
+        showAdminMessage("Mode admin dikunci kembali.");
+      }
+    }
+
+    function cekPinAdmin() {
+      const inputPin = document.getElementById("pinInput").value.trim();
+      const pinBox = document.getElementById("pinBox");
+      const controls = document.getElementById("adminControls");
+      const btn = document.getElementById("btnToggleAdmin");
+      const lockStatus = document.getElementById("adminLockStatus");
+
+      if (inputPin === PIN_ADMIN) {
+        isAdminUnlocked = true;
+        pinBox.style.display = "none";
+        controls.style.display = "grid";
+        btn.textContent = "Kunci Kembali";
+        lockStatus.textContent = "Mode Admin Aktif (Hanya kamu yang bisa ubah)";
+        showAdminMessage("PIN benar. Silakan pilih tukang pangkas dan jumlah antrean.");
+      } else {
+        showAdminMessage("PIN salah. Coba periksa kembali PIN Admin.");
+      }
+    }
+
+    async function updateStatusAntrean() {
+      if (!isAdminUnlocked) {
+        showAdminMessage("Akses ditolak: buka kunci PIN Admin terlebih dahulu.");
+        return;
+      }
+
+      const barber = document.getElementById("pilihBarberStatus").value;
+      const jumlahRaw = parseInt(document.getElementById("jumlahAntriInput").value, 10);
+      const jumlah = isNaN(jumlahRaw) || jumlahRaw < 0 ? 0 : jumlahRaw;
+
+      statusAntrean[barber] = jumlah;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(statusAntrean));
+      renderStatusAntrean();
+      document.getElementById("jumlahAntriInput").value = "";
+
+      if (API_URL) {
+        showAdminMessage(`Menyimpan status ${barber} ke server...`);
+        try {
+          await fetch(API_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ barber, jumlah })
+          });
+          showAdminMessage(`Status ${barber} berhasil diperbarui ke semua perangkat (${jumlah <= 0 ? "Kosong" : jumlah + " antri"}).`);
+          setSyncPill("Live • Sinkron semua perangkat", true);
+        } catch (err) {
+          showAdminMessage("Tersimpan lokal, tapi gagal kirim ke server Google Sheets.");
+        }
+      } else {
+        showAdminMessage(`Status ${barber} diperbarui lokal. Isi API_URL agar terlihat di HP pelanggan.`);
+      }
+    }
+
+    // Muat status saat halaman dibuka & cek otomatis tiap 30 detik
+    muatStatusDariServer();
+    if (API_URL) {
+      setInterval(muatStatusDariServer, 30000);
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const waNumber = "6285135870371";
+      const tukang = document.querySelector('input[name="tukangPangkas"]:checked').value;
+      const nama = document.getElementById("nama").value.trim();
+      const layanan = document.getElementById("layanan").value;
+      const modelRambut = document.getElementById("modelRambut").value.trim() || "-";
+      const tanggal = document.getElementById("tanggal").value || "-";
+      const jam = document.getElementById("jam").value || "-";
+
+      const jmlAntri = Number(statusAntrean[tukang] || 0);
+      const infoAntrean = jmlAntri <= 0 ? "Kosong (0 antri)" : `Antri (${jmlAntri} orang)`;
+
+      const pesan =
+        `Halo Pangkas Rambut Iyan Zalukhu, saya mau booking:\n` +
+        `• Tukang Pangkas: ${tukang}\n` +
+        `• Info Antrean Saat Ini: ${infoAntrean}\n` +
+        `• Nama: ${nama}\n` +
+        `• Layanan: ${layanan}\n` +
+        `• Model/Catatan: ${modelRambut}\n` +
+        `• Tanggal: ${tanggal}\n` +
+        `• Jam: ${jam}`;
+
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
